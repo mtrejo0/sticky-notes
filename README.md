@@ -63,3 +63,7 @@ Notes:
 | POST | `/api/notes` | create note |
 | PUT | `/api/notes/{id}` | update your note |
 | DELETE | `/api/notes/{id}` | delete your note |
+
+
+<img width="1728" height="994" alt="Screenshot 2026-12-14 at 10 34 21 PM" src="https://github.com/user-attachments/assets/96b0a0e6-3fd1-4c50-b544-362cd9105821" />
+
