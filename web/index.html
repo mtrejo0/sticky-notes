@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sticky Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div id="auth-screen" class="auth-screen hidden">
+    <form id="auth-form" class="auth-card">
+      <h2>Sticky Notes</h2>
+      <p class="auth-lead">Sign in to open your personal space or join a public one.</p>
+      <label>
+        Username
+        <input id="auth-username" name="username" autocomplete="username" required minlength="3" maxlength="32" />
+      </label>
+      <label>
+        Password
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="6" />
+      </label>
+      <p id="auth-error" class="auth-error" hidden></p>
+      <div class="auth-actions">
+        <button type="submit" id="login-btn" class="add-btn">Log in</button>
+        <button type="button" id="register-btn" class="ghost-btn">Create account</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1>Sticky Notes</h1>
+      </div>
+      <p id="space-title" class="hint">Your personal space</p>
+      <div class="topbar-actions">
+        <span id="whoami" class="whoami"></span>
+        <button type="button" id="logout-btn" class="ghost-btn">Log out</button>
+        <button type="button" id="add-btn" class="add-btn">New note</button>
+      </div>
+    </header>
+    <div class="workspace">
+      <aside class="spaces-panel" aria-label="Spaces">
+        <div class="spaces-head">
+          <h2>Spaces</h2>
+          <p>Your boards and public boards you can join.</p>
+        </div>
+
+        <div id="my-spaces-block" class="spaces-block">
+          <button type="button" id="toggle-my-spaces" class="spaces-toggle" aria-expanded="true">
+            <span class="spaces-toggle-label">Yours</span>
+            <span class="spaces-toggle-chevron" aria-hidden="true"></span>
+          </button>
+          <ul id="my-spaces" class="space-list"></ul>
+        </div>
+
+        <div class="spaces-block spaces-block-grow">
+          <div class="spaces-label">Public</div>
+          <label class="search-field">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="space-search" type="search" placeholder="Search public spaces" />
+          </label>
+          <ul id="search-spaces" class="space-list"></ul>
+        </div>
+
+        <form id="create-space-form" class="create-space-form">
+          <input id="create-space-name" type="text" placeholder="New public space" maxlength="64" required />
+          <button type="submit" class="create-space-btn" aria-label="Create public space">+</button>
+        </form>
+        <p id="create-space-error" class="auth-error" hidden></p>
+      </aside>
+      <main id="board" class="board" aria-label="Sticky notes board"></main>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
